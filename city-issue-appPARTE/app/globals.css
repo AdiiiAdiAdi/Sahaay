@@ -1,0 +1,212 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #ffffff;
+  --foreground: #4b5563;
+  --card: #f0fdfa;
+  --card-foreground: #4b5563;
+  --popover: #ffffff;
+  --popover-foreground: #4b5563;
+  /* Updated primary colors to dark turquoise */
+  --primary: #008b8b;
+  --primary-foreground: #ffffff;
+  /* Updated secondary colors to light sea green */
+  --secondary: #20b2aa;
+  --secondary-foreground: #ffffff;
+  --muted: #f0fdfa;
+  --muted-foreground: #4b5563;
+  --accent: #20b2aa;
+  --accent-foreground: #ffffff;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: #b2dfdb;
+  --input: #f0fdfa;
+  --ring: #008b8b;
+  --chart-1: #e5e7eb;
+  --chart-2: #20b2aa;
+  --chart-3: #dc2626;
+  --chart-4: #4b5563;
+  --chart-5: #f0fdfa;
+  --radius: 0.5rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #4b5563;
+  --sidebar-primary: #008b8b;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #20b2aa;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #b2dfdb;
+  --sidebar-ring: #008b8b;
+}
+
+.dark {
+  --background: #0f172a;
+  --foreground: #f1f5f9;
+  --card: #1e293b;
+  --card-foreground: #f1f5f9;
+  --popover: #0f172a;
+  --popover-foreground: #f1f5f9;
+  /* Updated dark mode colors to maintain teal theme */
+  --primary: #20b2aa;
+  --primary-foreground: #ffffff;
+  --secondary: #008b8b;
+  --secondary-foreground: #ffffff;
+  --muted: #334155;
+  --muted-foreground: #cbd5e1;
+  --accent: #20b2aa;
+  --accent-foreground: #ffffff;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #334155;
+  --input: #1e293b;
+  --ring: #20b2aa;
+  --chart-1: #64748b;
+  --chart-2: #20b2aa;
+  --chart-3: #ef4444;
+  --chart-4: #cbd5e1;
+  --chart-5: #334155;
+  --radius: 0.5rem;
+  --sidebar: #0f172a;
+  --sidebar-foreground: #f1f5f9;
+  --sidebar-primary: #20b2aa;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #008b8b;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #334155;
+  --sidebar-ring: #20b2aa;
+}
+
+@theme inline {
+  --font-sans: "Open Sans", system-ui, sans-serif;
+  --font-mono: "Courier New", monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    transition: all 0.2s ease-in-out;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+/* Custom styles for the city issue app */
+.btn-primary {
+  @apply bg-primary text-primary-foreground hover:bg-primary/90 px-6 py-3 rounded-lg font-medium transition-colors;
+}
+
+.btn-secondary {
+  @apply bg-secondary text-secondary-foreground hover:bg-secondary/90 px-6 py-3 rounded-lg font-medium transition-colors;
+}
+
+.card {
+  @apply bg-card text-card-foreground rounded-lg border border-border shadow-sm;
+}
+
+.input {
+  @apply bg-input border border-border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-ring;
+}
+
+/* Updated navigation tab styles to use teal colors */
+.nav-tab {
+  @apply text-gray-600 hover:text-teal-600 transition-all duration-200;
+}
+
+.nav-tab.active {
+  @apply bg-teal-100 text-teal-700 font-semibold;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+/* Updated background pattern to use teal colors */
+.bg-pattern {
+  background-image: radial-gradient(circle at 25% 25%, rgba(32, 178, 170, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(0, 139, 139, 0.1) 0%, transparent 50%);
+}
+
+/* Enhanced card hover effects */
+.issue-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* Custom scrollbar for better aesthetics */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+/* Updated scrollbar colors to match teal theme */
+::-webkit-scrollbar-thumb {
+  background: #008b8b;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #20b2aa;
+}
+
+/* Updated form focus states to use teal colors */
+input:focus,
+textarea:focus,
+select:focus {
+  transform: scale(1.02);
+  box-shadow: 0 0 0 3px rgba(0, 139, 139, 0.1);
+}
+
+/* Button hover effects */
+button:hover {
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: translateY(0);
+}
